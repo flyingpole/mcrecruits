@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Athlete Portal | MCRECRUITS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-portal="player">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">MC</div>
+        <div><strong>MCRECRUITS</strong><span>Athlete portal</span></div>
+      </div>
+      <nav class="role-nav" aria-label="Portal navigation">
+        <a class="role-button active" href="player.html"><span class="icon">P</span>Athlete</a>
+      </nav>
+      <div class="sidebar-panel">
+        <span class="panel-label">Signed In</span>
+        <strong id="accountName">Account</strong>
+        <small id="accountRoleLabel">Athlete</small>
+        <button class="secondary compact logout-button" id="logoutBtn" type="button">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p>Athlete portal</p>
+          <h1>Build your recruiting profile</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="secondary" id="logEmailBtn" type="button"><span class="button-icon">@</span>Log Email</button>
+          <button class="primary" id="scheduleCallBtn" type="button"><span class="button-icon">+</span>Schedule Call</button>
+        </div>
+      </header>
+
+      <section aria-labelledby="playerHeading">
+        <div class="section-heading">
+          <div>
+            <h2 id="playerHeading">Player Profile</h2>
+            <p>Keep sport-specific recruiting metrics current and manage availability.</p>
+          </div>
+          <div class="status-strip" id="playerStatusStrip"></div>
+        </div>
+
+        <div class="two-column">
+          <form class="profile-form" id="playerForm">
+            <label><span>Player name</span><input name="name" required></label>
+            <label><span>Sport</span><select name="sport" id="profileSport"></select></label>
+            <label><span>Primary position</span><select name="primaryPosition" id="profilePosition"></select></label>
+            <label><span>Other positions</span><input name="positions"></label>
+            <label><span>Graduation year</span><input name="classYear" inputmode="numeric"></label>
+            <label><span>GPA</span><input name="gpa" inputmode="decimal"></label>
+            <label><span>High school</span><input name="highSchool"></label>
+            <label><span>Club/travel/team</span><input name="club"></label>
+            <label><span>Measurable 1</span><input name="vertical" placeholder="e.g. vertical, 40 time, exit velo"></label>
+            <label><span>Measurable 2</span><input name="approachTouch" placeholder="e.g. approach touch, speed, pop time"></label>
+            <label><span>Key stats</span><textarea name="stats" rows="3"></textarea></label>
+            <label class="full"><span>Accomplishments</span><textarea name="accomplishments" rows="3"></textarea></label>
+            <label class="full"><span>Highlight video URL</span><input name="video"></label>
+            <button class="primary full" type="submit">Save Profile</button>
+          </form>
+
+          <div class="stack">
+            <article class="panel">
+              <div class="panel-header"><h3>Service Plan</h3><span id="playerPlanBadge"></span></div>
+              <div class="plan-options" id="planOptions"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><h3>My Interactions</h3><span id="playerInteractionCount"></span></div>
+              <div class="timeline" id="playerTimeline"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="calendar-band" aria-labelledby="calendarHeading">
+        <div class="section-heading">
+          <div>
+            <h2 id="calendarHeading">Shared Recruiting Calendar</h2>
+            <p>Availability and scheduled calls visible to approved accounts.</p>
+          </div>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="interactionDialog"></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

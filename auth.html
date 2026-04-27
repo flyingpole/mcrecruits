@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Access | MCRECRUITS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-intro">
+      <a class="back-link" href="index.html">MCRECRUITS</a>
+      <h1>Sign in to your recruiting portal.</h1>
+      <p>Create an account as an athlete, college coach, or recruiter. Each account opens the matching private workspace.</p>
+    </section>
+
+    <section class="auth-panel" aria-label="Account forms">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="signup" type="button">Create Account</button>
+        <button class="auth-tab" data-auth-mode="login" type="button">Log In</button>
+      </div>
+
+      <form id="authForm">
+        <label id="nameField">
+          <span>Full name</span>
+          <input name="name" autocomplete="name" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input name="password" type="password" autocomplete="current-password" required minlength="6">
+        </label>
+        <label id="roleField">
+          <span>Account type</span>
+          <select name="role" id="accountRole">
+            <option value="player">Athlete</option>
+            <option value="coach">College Coach</option>
+            <option value="recruiter">Recruiter</option>
+          </select>
+        </label>
+        <p class="form-message" id="authMessage" role="status"></p>
+        <button class="primary full" id="authSubmit" type="submit">Create Account</button>
+      </form>
+
+      <div class="eval-access" aria-label="Evaluation access">
+        <span>Evaluation access</span>
+        <button class="secondary" data-eval-role="player" type="button">Enter as Athlete</button>
+        <button class="secondary" data-eval-role="coach" type="button">Enter as Coach</button>
+        <button class="secondary" data-eval-role="recruiter" type="button">Enter as Recruiter</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

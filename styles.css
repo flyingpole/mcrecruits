@@ -1,0 +1,798 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2527;
+  --muted: #607072;
+  --line: #d8e1df;
+  --surface: #f7faf8;
+  --panel: #ffffff;
+  --green: #0d7a5f;
+  --green-dark: #075640;
+  --coral: #cf5d3f;
+  --gold: #bd8d2d;
+  --sky: #397fa5;
+  --shadow: 0 18px 50px rgba(23, 48, 43, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.landing-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 92vh;
+  padding: 64px 28px;
+  overflow: hidden;
+  color: #fff;
+  background-image: url("assets/mcrecruits-hero.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.landing-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 27, 24, 0.9) 0%, rgba(10, 27, 24, 0.72) 42%, rgba(10, 27, 24, 0.18) 100%);
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  width: min(820px, 100%);
+}
+
+.landing-kicker {
+  margin: 0 0 12px;
+  color: #9fdbc8;
+  font-size: 0.88rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.landing-content h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+  line-height: 0.98;
+}
+
+.owner-message {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin-top: 24px;
+}
+
+.owner-message p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.62;
+}
+
+.owner-message span {
+  color: #fff;
+  font-weight: 850;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.secondary.light {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+.link-button {
+  text-decoration: none;
+}
+
+.auth-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(18, 51, 46, 0.94), rgba(18, 51, 46, 0.7)),
+    url("assets/mcrecruits-hero.png") center / cover;
+}
+
+.auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 480px);
+  gap: 40px;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+.auth-intro {
+  color: #fff;
+}
+
+.auth-intro h1 {
+  max-width: 760px;
+  font-size: clamp(2.5rem, 6vw, 5.2rem);
+}
+
+.auth-intro p {
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 18px;
+  color: #9fdbc8;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.auth-panel {
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.auth-tab {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.auth-tab.active {
+  color: #fff;
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.auth-panel form {
+  display: grid;
+  gap: 12px;
+}
+
+.form-message {
+  min-height: 20px;
+  margin: 0;
+  color: var(--coral);
+  font-weight: 750;
+}
+
+.eval-access {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.eval-access span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: 100vh;
+  padding: 24px;
+  color: #f7fbf8;
+  background: #12332e;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 800;
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand span,
+.sidebar-panel small {
+  color: rgba(247, 251, 248, 0.74);
+}
+
+.role-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.role-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #f7fbf8;
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+}
+
+.role-button.active,
+.role-button:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.icon,
+.button-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.sidebar-panel {
+  margin-top: auto;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.panel-label {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(247, 251, 248, 0.68);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.sidebar-panel strong,
+.sidebar-panel small {
+  display: block;
+}
+
+.logout-button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.workspace {
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar,
+.section-heading,
+.panel-header,
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar {
+  margin-bottom: 26px;
+}
+
+.topbar p,
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.topbar p {
+  color: var(--green);
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+h1 {
+  margin-top: 4px;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.topbar-actions,
+.filters,
+.metric-row,
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.primary,
+.secondary,
+.compact,
+.icon-button {
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 750;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.primary {
+  color: #fff;
+  background: var(--green);
+}
+
+.primary:hover {
+  background: var(--green-dark);
+}
+
+.secondary {
+  color: var(--ink);
+  border-color: var(--line);
+  background: #fff;
+}
+
+.compact {
+  min-height: 34px;
+  padding-inline: 10px;
+}
+
+.icon-button {
+  width: 36px;
+  color: var(--ink);
+  border-color: var(--line);
+  background: #fff;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+label span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  color: var(--ink);
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.player-card,
+.panel,
+.calendar-band {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.player-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.player-card header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--sky);
+  font-weight: 850;
+}
+
+.tag-row,
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag,
+.metric,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: #eef4f2;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.tag.coral {
+  background: #fae9e3;
+  color: #8f321f;
+}
+
+.tag.gold {
+  background: #f7efd9;
+  color: #76520d;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat {
+  min-height: 64px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.stat span,
+.muted {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 4px;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 16px;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.stack,
+.ops-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.panel,
+.calendar-band {
+  padding: 16px;
+}
+
+.plan-options,
+.payment-list,
+.contact-list,
+.timeline {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.plan-card,
+.payment-item,
+.contact-item,
+.timeline-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fbfdfc;
+}
+
+.plan-card {
+  display: grid;
+  gap: 8px;
+}
+
+.plan-card.active {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.ops-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.75fr);
+}
+
+.wide {
+  grid-column: span 1;
+}
+
+.metric-row .metric,
+.status-strip .metric {
+  border-radius: 8px;
+  background: #fff;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.calendar-band {
+  margin-top: 16px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.day {
+  min-height: 170px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: #fbfdfc;
+}
+
+.day strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.event {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+  padding: 8px;
+  border-left: 4px solid var(--green);
+  border-radius: 6px;
+  background: #edf7f3;
+  font-size: 0.82rem;
+}
+
+.event.available {
+  border-left-color: var(--gold);
+  background: #fbf5e5;
+}
+
+dialog {
+  width: min(560px, calc(100vw - 28px));
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+  background: rgba(12, 24, 23, 0.45);
+}
+
+dialog form {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+@media (max-width: 1100px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .player-grid,
+  .ops-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .auth-shell {
+    padding: 18px;
+  }
+
+  .landing-hero {
+    min-height: 100vh;
+    padding: 40px 16px;
+    background-position: 62% center;
+  }
+
+  .landing-overlay {
+    background: linear-gradient(90deg, rgba(10, 27, 24, 0.94) 0%, rgba(10, 27, 24, 0.82) 58%, rgba(10, 27, 24, 0.38) 100%);
+  }
+
+  .landing-actions button,
+  .landing-actions .link-button {
+    width: 100%;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 16px;
+  }
+
+  .workspace {
+    padding: 16px;
+  }
+
+  .topbar,
+  .section-heading,
+  .panel-header,
+  .dialog-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topbar-actions,
+  .filters {
+    width: 100%;
+  }
+
+  .topbar-actions button,
+  .filters label {
+    flex: 1 1 170px;
+  }
+
+  .player-grid,
+  .ops-grid,
+  .profile-form,
+  .calendar {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

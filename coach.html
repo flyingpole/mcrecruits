@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach Portal | MCRECRUITS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-portal="coach">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">MC</div>
+        <div><strong>MCRECRUITS</strong><span>Coach portal</span></div>
+      </div>
+      <nav class="role-nav" aria-label="Portal navigation">
+        <a class="role-button active" href="coach.html"><span class="icon">C</span>College Coach</a>
+      </nav>
+      <div class="sidebar-panel">
+        <span class="panel-label">Signed In</span>
+        <strong id="accountName">Account</strong>
+        <small id="accountRoleLabel">College Coach</small>
+        <button class="secondary compact logout-button" id="logoutBtn" type="button">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p>Coach portal</p>
+          <h1>Discover recruitable athletes</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="secondary" id="logEmailBtn" type="button"><span class="button-icon">@</span>Log Email</button>
+          <button class="primary" id="scheduleCallBtn" type="button"><span class="button-icon">+</span>Schedule Call</button>
+        </div>
+      </header>
+
+      <section aria-labelledby="coachHeading">
+        <div class="section-heading">
+          <div>
+            <h2 id="coachHeading">Athlete Board</h2>
+            <p>Filter available high school athletes by sport, class, and position.</p>
+          </div>
+          <div class="filters">
+            <label><span>Sport</span><select id="sportFilter"></select></label>
+            <label><span>Position</span><select id="positionFilter"></select></label>
+            <label><span>Class</span><select id="classFilter"></select></label>
+          </div>
+        </div>
+        <div class="player-grid" id="playerGrid"></div>
+      </section>
+
+      <section class="calendar-band" aria-labelledby="calendarHeading">
+        <div class="section-heading">
+          <div>
+            <h2 id="calendarHeading">Shared Recruiting Calendar</h2>
+            <p>Availability and scheduled calls visible to approved accounts.</p>
+          </div>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="interactionDialog"></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
